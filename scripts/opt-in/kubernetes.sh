@@ -1,10 +1,9 @@
 echo
 echo "Installing common Kubernetes tooling"
 
-brew install kubectl
-
-# Additional common Kubernetes tooling (independent; don't stop if one fails)
+# Independent installs; don't stop if one fails
 set +e
+brew install kubectl
 brew install helm       # package manager
 brew install k9s        # terminal UI
 brew install kubectx    # context switcher (also provides kubens)

@@ -1,5 +1,7 @@
 echo
 
+# Don't stop if cred-alert fails
+set +e
 HOOKS_DIRECTORY=$HOME/workspace/git-hooks-core
 if [ ! -d $HOOKS_DIRECTORY ]; then
   echo
@@ -21,3 +23,4 @@ curl -L -o cred-alert-cli \
   https://github.com/pivotal-cf/cred-alert/releases/latest/download/cred-alert-cli_${os_name}
 chmod 755 cred-alert-cli
 mv cred-alert-cli "$(brew --prefix)/bin" # <= or other directory in ${PATH}
+set -e

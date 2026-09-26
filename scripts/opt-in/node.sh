@@ -1,6 +1,8 @@
 echo
 echo "Installing most recent version of NodeJS"
 
+# Don't stop if a Node tool fails
+set +e
 brew install node
 
 echo
@@ -16,6 +18,7 @@ corepack enable
 
 # guard against preinstalled webstorm
 brew install --cask webstorm --force
+set -e
 
 #source ${MY_DIR}/scripts/common/download-jetbrains-ide-prefs.sh
 #pushd ~/workspace/jetbrains-ide-prefs/cli

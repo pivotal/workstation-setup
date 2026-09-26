@@ -1,5 +1,7 @@
 echo
 echo "Installing Ruby tools and latest Ruby"
+# Don't stop if a Ruby tool fails
+set +e
 brew install rbenv
 cp files/.irbrc ~/.irbrc
 brew install readline
@@ -13,6 +15,7 @@ rbenv rehash
 
 # guard against pre-installed rubymine
 brew install --cask rubymine --force
+set -e
 
 #source ${MY_DIR}/scripts/common/download-jetbrains-ide-prefs.sh
 #pushd ~/workspace/jetbrains-ide-prefs/cli
