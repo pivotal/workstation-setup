@@ -129,6 +129,10 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 
 See [PRIVACY.md](PRIVACY.md) for the privacy posture of the tools installed **by default**.
 
+### Optional steps after setup
+
+A few opt-ins have follow-up steps that cost something or are your call: starting a Podman VM or a Colima background service, opening OrbStack to finish its setup, or switching your prompt to Starship. Setup doesn't do these on its own. At the end of the run it asks about each one (default *no*) and saves the list to `~/workstation-post-install.sh`, so you can run it again later. Set `SKIP_POST_INSTALL=1` to skip the questions; the file is still saved.
+
 ## Analytics
 
 This tool is privacy-first: all usage reporting is **off by default**, and you're asked with two *separate* opt-ins — one for our own anonymous report (the components you install + your macOS version, sent only to the pivotalumni maintainers), and one for Homebrew's built-in [analytics](https://docs.brew.sh/Analytics) (sent to the Homebrew maintainers, not us). Nothing is sent unless you say yes; no hostname, username, or other personal data is ever collected. For an unattended run, opt in with `ENABLE_ANALYTICS=1` and/or `ENABLE_HOMEBREW_ANALYTICS=1`. (The prior Google Analytics reporting was removed — it used Universal Analytics, which Google shut down on 2023-07-01.)

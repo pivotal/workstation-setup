@@ -22,4 +22,8 @@ brew install tealdeer    # fast tldr client (community man-page examples)
 append_once 'source <(fzf --zsh)' ~/.zshrc
 append_once 'eval "$(zoxide init zsh)"' ~/.zshrc
 
+# Starship replaces the Oh My Zsh theme, so ask instead of switching it on here
+post_install "Switch your zsh prompt to Starship (replaces the Oh My Zsh theme)?" \
+  "append_once 'eval \"\$(starship init zsh)\"' ~/.zshrc"
+
 set -e

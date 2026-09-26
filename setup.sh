@@ -8,6 +8,8 @@
 # Environment variables:
 #   - SKIP_ANALYTICS:   Set to 1 to disable all reporting (also disables Homebrew's own analytics)
 #   - ENABLE_ANALYTICS: Set to 1 to opt in to anonymous usage reporting without the prompt
+#   - SKIP_POST_INSTALL: Set to 1 to skip the optional-steps prompts at the end
+#                        (they're still saved to ~/workstation-post-install.sh)
 #
 
 # Fail immediately if any errors occur
@@ -20,6 +22,8 @@ clear
 
 MY_DIR="$(dirname "$0")"
 source ${MY_DIR}/scripts/helpers/shell-config.sh
+source ${MY_DIR}/scripts/helpers/post-install.sh
+post_install_init
 
 # Privacy-first: our reporting and Homebrew's analytics are both OFF by default, each
 # with its own separate opt-in. The prompts happen here, before the long install.

@@ -26,13 +26,13 @@ To sanity-check a script without installing anything, `bash -n scripts/.../foo.s
 2. Sources `scripts/common/homebrew.sh` **first** (everything else depends on `brew`).
 3. Sources the rest of `scripts/common/*.sh` in a fixed order (always-installed defaults).
 4. Loops over CLI args, sourcing `scripts/opt-in/<arg>.sh` for each; a missing file just prints a warning and continues.
-5. Sources `finished.sh`, then fires the `setup_finish` event.
+5. Sources `finished.sh`, which offers any queued post-install steps (see below), then fires the `setup_finish` event.
 
 Every script is **sourced, not executed**, so they all share one shell and these ambient values: `set -e` (from `setup.sh`), `MY_DIR` (repo root, used to source sibling scripts and `cp` files), and the cached sudo. Opt-in scripts can source other scripts by path — e.g. `java.sh` sources `java-tools.sh`.
 
 - `scripts/common/` — always installed. Order in `setup.sh` matters (homebrew → oh-my-zsh → editors → git → git-aliases → applications → developer-utilities → unix → configuration-osx).
 - `scripts/opt-in/` — one file per component; the filename **is** the CLI argument. Adding a component = adding a `<name>.sh` here (no registration needed).
-- `scripts/helpers/` — sourced function libraries, not install scripts: `telemetry.sh` (opt-in PostHog reporting) and `shell-config.sh` (`append_once`). `setup.sh` sources them before anything else, and so does the CI opt-in runner (`.github/scripts/install-opt-ins.sh`), which sources each opt-in on its own.
+- `scripts/helpers/` — sourced function libraries, not install scripts: `telemetry.sh` (opt-in PostHog reporting), `shell-config.sh` (`append_once`) and `post-install.sh` (`post_install`). `setup.sh` sources them before anything else, and so does the CI opt-in runner (`.github/scripts/install-opt-ins.sh`), which sources each opt-in on its own.
 - `files/` — dotfiles and macOS `.plist` preferences that scripts copy into `~` or `~/Library/Preferences` (e.g. `configuration-osx.sh` copies the iTerm2/Rectangle plists; `git.sh` can seed `~/.git-authors` from `files/.git-authors`).
 
 ## Conventions to follow when editing
@@ -41,7 +41,7 @@ Every script is **sourced, not executed**, so they all share one shell and these
 - **Use `brew` for everything installable**, per the project's stated preference for conventional tools over custom config. Prefer `$(brew --prefix)` over hardcoded `/usr/local` or `/opt/homebrew` paths (Apple Silicon vs Intel).
 - **Homebrew commands must be current.** Deprecated/removed `brew` subcommands and cask names have bitten this repo before (see commit d0e1110); check against current Homebrew before adding.
 - **Shell config goes in `~/.zshenv`** (environment: `PATH`, `JAVA_HOME`, …) **or `~/.zshrc`** (interactive setup: key bindings, `cd`/prompt hooks such as `fzf`, `zoxide`, `direnv`); the repo standardizes on zsh + Oh My Zsh. Add lines with `append_once LINE FILE` (`scripts/helpers/shell-config.sh`) so re-runs don't duplicate them; older scripts still use plain `echo >>`. When seeding a user's file, guard against clobbering theirs — use `cp -n` or an existence check (the `files/.git-authors` seed in `git.sh` uses `cp -n`).
-- **Act on `brew info` caveats.** When adding a formula or cask, check its caveats. Shell setup is done directly with `append_once`.
+- **Act on `brew info` caveats.** When adding a formula or cask, check its caveats. Shell setup is done directly with `append_once`. Steps that cost something or are the user's call (start a VM or service, open an app, change the prompt) are queued with `post_install "Question?" "one line of shell"` instead. They're written to `~/workstation-post-install.sh`, and `finished.sh` asks about each one (default No; `SKIP_POST_INSTALL=1` or no TTY skips the questions). Queued commands must be safe to run twice, and they run in a fresh bash with only `append_once` defined. CI runs `bash -n` on the generated file.
 - **Keep it lean.** Per the README, only add generally-useful tools; this repo actively resists idiosyncratic, project-specific additions. Favor fast, common-case installs over completeness.
 
 ## Commit conventions

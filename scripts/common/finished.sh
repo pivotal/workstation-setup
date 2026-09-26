@@ -13,8 +13,10 @@ echo
 echo "For pair programming, git-duet is installed. https://github.com/git-duet/git-duet"
 echo "To configure your pairs, edit ~/.git-authors"
 
+post_install_run
+
 echo
-echo "After checking the above output for any problems, start a new iTerm session to make use of all the installed tools."
+echo "After checking the above output for any problems, open a new terminal window to make use of all the installed tools."
 echo "Rebooting is only necessary for keyboard repeat settings to work."
 
 echo

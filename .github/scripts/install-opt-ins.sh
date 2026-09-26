@@ -50,7 +50,11 @@ for script in scripts/opt-in/*.sh; do
   fi
 
   echo "::group::$name"
-  if ! bash -c "$(declare -f brew); set -e; MY_DIR=.; source scripts/helpers/shell-config.sh; source \"\$1\"" _ "$script" 2>&1 | tee "logs/$name.log"; then
+  # The helpers setup.sh provides, then the opt-in, then a syntax check of any
+  # post_install steps it queued.
+  if ! bash -c "$(declare -f brew); set -e; MY_DIR=.
+      source scripts/helpers/shell-config.sh; source scripts/helpers/post-install.sh; post_install_init
+      source \"\$1\"; bash -n \"\$POST_INSTALL_FILE\"" _ "$script" 2>&1 | tee "logs/$name.log"; then
     echo "::error title=$name::exited non-zero"
     failed+=("$name")
   elif ! .github/scripts/check-brew-log.sh "logs/$name.log" "$name"; then

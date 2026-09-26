@@ -6,6 +6,7 @@ set +e
 brew install colima
 brew install docker
 
-echo "Start the runtime with: colima start"
+post_install "Start Colima now and at every login (runs a Linux VM in the background)?" \
+  "brew services start colima"
 
 set -e
