@@ -1,10 +1,10 @@
 # Workstation Setup
 
-This project automates the process of setting up a new Mac OS X software development machine using simple [Bash](https://www.gnu.org/software/bash/) scripting. It heavily relies on [homebrew](https://brew.sh/).
+This project sets up a new macOS software-development machine with one command, using simple [Bash](https://www.gnu.org/software/bash/) scripts on top of [Homebrew](https://brew.sh/). It installs a sensible set of defaults, and lets you add extra tools — languages, editors, container runtimes, password managers, and more — as **opt-ins** (see the [table below](#opt-in-configurations)).
 
 ## Goals
 
-The primary goal of this project is to give people a simple script they can run to make their Mac OS X machine prepared and standardized for working on software development projects, especially those common at VMware Tanzu Labs.
+The primary goal of this project is to give people a simple script they can run to make their macOS machine prepared and standardized for working on software development projects, especially those common in the [pivotalumni](https://github.com/pivotalumni) community (former Pivotal / VMware Tanzu Labs developers).
 
 ## Why did we do it this way?
 
@@ -33,7 +33,7 @@ Open up `Terminal.app` and run the following command:
 ```sh
 mkdir -p ~/workspace &&
   cd ~/workspace &&
-  git clone https://github.com/pivotal/workstation-setup.git &&
+  git clone https://github.com/pivotalumni/workstation-setup.git &&
   cd workstation-setup
 ```
 
@@ -60,34 +60,82 @@ Examples:
 ### Items installed by default
 We recommend that you look at `setup.sh` to see what is automatically installed. You'll see it calls other scripts within `scripts/common`, so feel free to take a look at those, too. Note that you can edit any of those files to add or remove items specific for your needs, but the goal of this project is to have sane defaults for our target audience.
 
-### Opt-In Configurations
-Please look in `scripts/opt-in/` for optional, opt-in configurations. Some of these are languages and associated frameworks, such as `java` and `golang`. Some are supporting infrastructure, such as `docker` and `kubernetes`. Others might be specific tools for application platforms, such as `cloud-foundry`.
+### Opt-In configurations
 
-To install any of these, add them as arguments to `$> setup.sh`. Examples: 
+Everything below is **opt-in** — pass the names you want as arguments (each maps to a script in `scripts/opt-in/`):
 
 ```sh
 # Common for Spring Boot development
-./setup.sh java spring-boot docker
+./setup.sh java spring-boot docker-cli
 
 # Lots of languages
-./setup.sh java ruby node golang python c
+./setup.sh java ruby node golang python c rust
 
-# Love those platforms!
-./setup.sh golang docker kubernetes cloud-foundry terraform concourse
+# Platforms and infrastructure
+./setup.sh docker-cli kubernetes cloud-foundry opentofu concourse
 ```
+
+**Privacy key:** 🟢 FOSS — open source, little/no telemetry · 🟡 Mixed — open source with telemetry, source-available, or freemium · 🔴 Proprietary — closed source, usually account/telemetry.
+
+| Opt-in | Description | Type | Privacy |
+| --- | --- | --- | --- |
+| `1password` | 1Password app + CLI | Password manager | 🔴 Proprietary |
+| `bitwarden` | Bitwarden app + CLI (self-hostable) | Password manager | 🟢 FOSS |
+| `bun` | JS runtime, bundler & package manager | Runtime | 🟢 FOSS |
+| `c` | C/C++ build tools (cmake, ninja…) + CLion IDE | Language / IDE | 🟡 Mixed |
+| `claude` | Claude desktop app + Claude Code | AI agent | 🔴 Proprietary |
+| `cloud-foundry` | cf, bosh & bbl CLIs | Platform CLI | 🟢 FOSS |
+| `codex` | OpenAI Codex terminal agent | AI agent | 🟡 Mixed |
+| `colima` | Lightweight container runtime | Container runtime | 🟢 FOSS |
+| `concourse` | Concourse `fly` CLI | CI/CD CLI | 🟢 FOSS |
+| `cred-alert` | Git secret-scanning hooks (legacy) | Security | 🟢 FOSS |
+| `deno` | Secure JavaScript/TypeScript runtime | Runtime | 🟢 FOSS |
+| `docker-cli` | Docker CLI + Compose (no engine) | Container CLI | 🟢 FOSS |
+| `docker-desktop` | Docker Desktop app + engine | Container app | 🔴 Proprietary |
+| `firefox` | Mozilla Firefox | Browser | 🟡 Mixed |
+| `golang` | Go toolchain + GoLand IDE | Language / IDE | 🟡 Mixed |
+| `google-chrome` | Google Chrome | Browser | 🔴 Proprietary |
+| `ios` | CocoaPods, Carthage & fastlane | iOS dev | 🟢 FOSS |
+| `iterm2` | macOS terminal emulator | Terminal | 🟡 Mixed |
+| `java` | Latest OpenJDK | Language | 🟢 FOSS |
+| `java-tools` | Maven, Gradle + IntelliJ IDEA | Build / IDE | 🟡 Mixed |
+| `kubernetes` | kubectl, helm, k9s, kubectx, kustomize, stern | Kubernetes tools | 🟢 FOSS |
+| `mise` | Polyglot runtime / version manager | Version manager | 🟢 FOSS |
+| `modern-cli` | gh, ripgrep, fd, bat, eza, fzf, zoxide, delta, lazygit, starship… | CLI tools | 🟢 FOSS |
+| `nix` | Nix package manager (Determinate installer) | Package manager | 🟢 FOSS |
+| `node` | Node.js + Corepack + WebStorm IDE | Runtime / IDE | 🟡 Mixed |
+| `opentofu` | OpenTofu (open-source Terraform fork) | IaC | 🟢 FOSS |
+| `orbstack` | Fast Docker & Linux VM app | Container app | 🔴 Proprietary |
+| `pnpm` | Fast Node package manager | Package manager | 🟢 FOSS |
+| `podman` | Daemonless container engine | Container engine | 🟢 FOSS |
+| `python` | PyCharm IDE | IDE | 🔴 Proprietary |
+| `rancher` | Rancher Desktop (containers + Kubernetes) | Container app | 🟢 FOSS |
+| `raycast` | Launcher & productivity app | Launcher | 🔴 Proprietary |
+| `ruby` | rbenv + latest Ruby + RubyMine IDE | Language / IDE | 🟡 Mixed |
+| `rust` | Rust toolchain via rustup | Language | 🟢 FOSS |
+| `sdkman` | JVM SDK manager | Version manager | 🟢 FOSS |
+| `sourcetree` | Sourcetree Git GUI (Atlassian) | Git GUI | 🔴 Proprietary |
+| `spring-boot` | Spring Boot CLI | Framework CLI | 🟢 FOSS |
+| `terraform` | Terraform (HashiCorp tap) | IaC | 🟡 Mixed |
+| `warp` | AI / collaborative terminal | Terminal | 🔴 Proprietary |
+| `zed` | High-performance code editor | Editor | 🟡 Mixed |
+
+See [PRIVACY.md](PRIVACY.md) for the privacy posture of the tools installed **by default**.
 
 ## Analytics
 
-The tool will send anonymous user data to our Google Analytics account, so we can see what command line arguments are popular.  You can disable this:
+This tool is privacy-first: all usage reporting is **off by default**, and you're asked with two *separate* opt-ins — one for our own anonymous report (the components you install + your macOS version, sent only to the pivotalumni maintainers), and one for Homebrew's built-in [analytics](https://docs.brew.sh/Analytics) (sent to the Homebrew maintainers, not us). Nothing is sent unless you say yes; no hostname, username, or other personal data is ever collected. For an unattended run, opt in with `ENABLE_ANALYTICS=1` and/or `ENABLE_HOMEBREW_ANALYTICS=1`. (The prior Google Analytics reporting was removed — it used Universal Analytics, which Google shut down on 2023-07-01.)
+
+To skip the prompt and stay opted out on an unattended run:
 ```
-# Remove unnecessary languages when running command
 SKIP_ANALYTICS=1 ./setup.sh java ruby node golang c docker
 ```
-This will also disable brew's [data collection](https://github.com/Homebrew/brew/blob/master/docs/Analytics.md).
+
+See [PRIVACY.md](PRIVACY.md) for the full statement — what is (and isn't) collected, and the privacy posture of the apps installed by default.
 
 ## Having problems?
 
-If you're having problems using the setup script, please let us know by [opening an issue](https://github.com/pivotal/workstation-setup/issues/new).
+If you're having problems using the setup script, please let us know by [opening an issue](https://github.com/pivotalumni/workstation-setup/issues/new).
 
 If you see errors from `brew`, try running `brew doctor` and include the diagnostic output in your issue submission.
 
