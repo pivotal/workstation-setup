@@ -1,0 +1,104 @@
+name: test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1' # weekly, to catch upstream Homebrew renames/deprecations
+  workflow_dispatch:
+    # Skipped by default (and always on push/PR/schedule); tick to include in a manual run.
+    inputs:
+      colima:
+        description: 'Container runtime: colima'
+        type: boolean
+        default: false
+      docker-cli:
+        description: 'Container runtime: docker-cli'
+        type: boolean
+        default: false
+      docker-desktop:
+        description: 'Container runtime: docker-desktop'
+        type: boolean
+        default: false
+      orbstack:
+        description: 'Container runtime: orbstack'
+        type: boolean
+        default: false
+      podman:
+        description: 'Container runtime: podman'
+        type: boolean
+        default: false
+      rancher:
+        description: 'Container runtime: rancher'
+        type: boolean
+        default: false
+      clion:
+        description: 'JetBrains IDE: clion (c opt-in)'
+        type: boolean
+        default: false
+      goland:
+        description: 'JetBrains IDE: goland (golang opt-in)'
+        type: boolean
+        default: false
+      intellij-idea:
+        description: 'JetBrains IDE: intellij-idea (java-tools opt-in)'
+        type: boolean
+        default: false
+      pycharm:
+        description: 'JetBrains IDE: pycharm (python opt-in)'
+        type: boolean
+        default: false
+      rubymine:
+        description: 'JetBrains IDE: rubymine (ruby opt-in)'
+        type: boolean
+        default: false
+      webstorm:
+        description: 'JetBrains IDE: webstorm (node opt-in)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash # -eo pipefail, so `| tee` doesn't hide a failed exit code
+
+env:
+  SKIP_ANALYTICS: 1        # never report CI runs
+  TERM: xterm-256color     # setup.sh calls `clear`, which fails without a TERM
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Syntax check
+        run: find . -name '*.sh' -print0 | xargs -0 -n1 bash -n
+      - name: ShellCheck (errors only)
+        run: find . -name '*.sh' -print0 | xargs -0 shellcheck --shell=bash --severity=error
+
+  setup:
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run setup.sh with the default components
+        run: ./setup.sh 2>&1 | tee setup.log
+      - name: Check for Homebrew errors hidden by set +e
+        if: ${{ !cancelled() }}
+        run: .github/scripts/check-brew-log.sh setup.log
+
+  # All opt-ins in one job (macOS runners are scarce). Container runtimes and JetBrains
+  # IDEs are skipped unless ticked on the workflow_dispatch form above.
+  opt-ins:
+    runs-on: macos-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install every opt-in
+        env:
+          INPUTS: ${{ toJSON(inputs) }}
+        run: .github/scripts/install-opt-ins.sh
