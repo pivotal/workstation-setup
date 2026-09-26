@@ -52,7 +52,7 @@ Examples:
 ./setup.sh 
 
 # This will install the latest Java and Docker
-./setup.sh java docker
+./setup.sh java docker-cli
 ```
 
 **Warning: this tool might overwrite existing configurations.**
@@ -128,7 +128,7 @@ This tool is privacy-first: all usage reporting is **off by default**, and you'r
 
 To skip the prompt and stay opted out on an unattended run:
 ```
-SKIP_ANALYTICS=1 ./setup.sh java ruby node golang c docker
+SKIP_ANALYTICS=1 ./setup.sh java ruby node golang c docker-cli
 ```
 
 See [PRIVACY.md](PRIVACY.md) for the full statement — what is (and isn't) collected, and the privacy posture of the apps installed by default.
