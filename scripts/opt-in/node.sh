@@ -4,12 +4,15 @@ echo "Installing most recent version of NodeJS"
 brew install node
 
 echo
-echo "Installing global NodeJS Packages"
+echo "Enabling Corepack (ships with Node; provides pnpm and yarn)"
+corepack enable
 
-npm install --global yo
-npm install --global webpack
-npm install --global grunt-cli
-npm install --global gulp-cli
+# The legacy global toolchain below (Yeoman/Webpack/Grunt/Gulp) is dated; modern
+# projects lean on Vite/esbuild and per-project dev dependencies. Uncomment if wanted.
+# npm install --global yo
+# npm install --global webpack
+# npm install --global grunt-cli
+# npm install --global gulp-cli
 
 # guard against preinstalled webstorm
 brew install --cask webstorm --force

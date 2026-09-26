@@ -23,9 +23,5 @@ echo
 echo "Ensuring your Homebrew directory is writable..."
 sudo chown -Rf $(whoami) $(brew --prefix)/*
 
-echo
-echo "Adding Pivotal tap to Homebrew"
-brew tap pivotal/tap
-
 echo "Cleaning up your Homebrew installation..."
 brew cleanup
