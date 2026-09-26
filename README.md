@@ -1,5 +1,11 @@
 # Workstation Setup
 
+[![test](https://github.com/pivotalumni/workstation-setup/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/pivotalumni/workstation-setup/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Platform: macOS](https://img.shields.io/badge/platform-macOS-lightgrey?logo=apple)](#preparation)
+[![Built with Homebrew](https://img.shields.io/badge/built%20with-Homebrew-FBB040?logo=homebrew&logoColor=white)](https://brew.sh/)
+[![Conventional Commits](https://img.shields.io/badge/Conventional%20Commits-1.0.0-FE5196?logo=conventionalcommits&logoColor=white)](https://www.conventionalcommits.org/en/v1.0.0/)
+
 This project sets up a new macOS software-development machine with one command, using simple [Bash](https://www.gnu.org/software/bash/) scripts on top of [Homebrew](https://brew.sh/). It installs a sensible set of defaults, and lets you add extra tools — languages, editors, container runtimes, password managers, and more — as **opt-ins** (see the [table below](#opt-in-configurations)).
 
 ## Goals
