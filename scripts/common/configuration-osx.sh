@@ -21,14 +21,14 @@ defaults write com.apple.finder '_FXShowPosixPathInTitle' -bool true
 defaults -currentHost write com.apple.ImageCapture disableHotPlug -bool true
 #to revert use defaults -currentHost delete com.apple.ImageCapture disableHotPlug
 
-# modify appearance of dock: remove standard icons, add chrome and iTerm
+# modify appearance of dock: remove standard icons, add the default browser and terminal
 if ! dockutil ; then
   # dockutil is not installed
   brew install dockutil
 fi
 dockutil --list | awk -F\t '{print "dockutil --remove \""$1"\" --no-restart"}' | sh
-dockutil --add /Applications/Google\ Chrome.app --no-restart
-dockutil --add /Applications/iTerm.app
+dockutil --add /Applications/Chromium.app --no-restart
+dockutil --add /Applications/Ghostty.app
 
 # Force Preference Refresh
 killall -u $USER cfprefsd

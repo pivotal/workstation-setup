@@ -8,4 +8,8 @@ brew install --cask iterm2
 # lands for people who actually opt into iTerm2.
 cp files/com.googlecode.iterm2.plist ~/Library/Preferences
 
+# Add iTerm to the dock (skip if it's already there, e.g. on a re-run)
+command -v dockutil >/dev/null || brew install dockutil
+dockutil --find "iTerm" >/dev/null || dockutil --add /Applications/iTerm.app
+
 set -e
