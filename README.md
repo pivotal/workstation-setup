@@ -98,6 +98,7 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | `ios` | CocoaPods, Carthage & fastlane | iOS dev | 🟢 FOSS |
 | `iterm2` | macOS terminal emulator | Terminal | 🟡 Mixed |
 | `java` | Latest OpenJDK | Language | 🟢 FOSS |
+| `java-openjdk` | Latest Homebrew OpenJDK (may be non-LTS) + java-tools | Language | 🟢 FOSS |
 | `java-tools` | Maven, Gradle + IntelliJ IDEA | Build / IDE | 🟡 Mixed |
 | `kubernetes` | kubectl, helm, k9s, kubectx, kustomize, stern | Kubernetes tools | 🟢 FOSS |
 | `mise` | Polyglot runtime / version manager | Version manager | 🟢 FOSS |
