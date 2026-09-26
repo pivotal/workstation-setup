@@ -6,7 +6,8 @@
 #   - a list of components to install, see scripts/opt-in/ for valid options
 #
 # Environment variables:
-#   - SKIP_ANALYTICS:  Set this to 1 to not send usage data to our Google Analytics account
+#   - SKIP_ANALYTICS:   Set to 1 to disable all reporting (also disables Homebrew's own analytics)
+#   - ENABLE_ANALYTICS: Set to 1 to opt in to anonymous usage reporting without the prompt
 #
 
 # Fail immediately if any errors occur
@@ -18,13 +19,16 @@ sudo true;
 clear
 
 MY_DIR="$(dirname "$0")"
+# Privacy-first: our reporting and Homebrew's analytics are both OFF by default, each
+# with its own separate opt-in. The prompts happen here, before the long install.
 SKIP_ANALYTICS=${SKIP_ANALYTICS:-0}
-if (( SKIP_ANALYTICS == 0 )); then
-    clientID=$(od -vAn -N4 -tx  < /dev/urandom)
-    source ${MY_DIR}/scripts/helpers/google-analytics.sh ${clientID} start $@
-else
+source ${MY_DIR}/scripts/helpers/telemetry.sh
+analytics_consent            # our reporting (PostHog -> pivotalumni)
+homebrew_analytics_consent   # Homebrew's own analytics (separate opt-in)
+if (( HOMEBREW_ANALYTICS_ENABLED != 1 )); then
     export HOMEBREW_NO_ANALYTICS=1
 fi
+analytics_event start "$@"
 
 # Note: Homebrew needs to be set up first
 source ${MY_DIR}/scripts/common/homebrew.sh
@@ -53,6 +57,4 @@ do
 done
 
 source ${MY_DIR}/scripts/common/finished.sh
-if (( SKIP_ANALYTICS == 0 )); then
-    source ${MY_DIR}/scripts/helpers/google-analytics.sh ${clientID} finish $@
-fi
+analytics_event finish "$@"
