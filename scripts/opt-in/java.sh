@@ -1,11 +1,15 @@
 echo
-echo "Installing most recent version of OpenJDK"
-brew install openjdk
+echo "Installing Eclipse Temurin 25 (LTS)"
 
-# Configure opensjdk as instructed by 'brew info openjdk'
-sudo ln -sfn "$(brew --prefix)/opt/openjdk/libexec/openjdk.jdk" /Library/Java/JavaVirtualMachines/openjdk.jdk
-echo "export PATH=\"$(brew --prefix)/opt/openjdk/bin:\$PATH\"" >> ~/.zshenv
-echo "export CPPFLAGS=\"-I$(brew --prefix)/opt/openjdk/include\"" >> ~/.zshenv
+# Temurin is Adoptium's TCK-certified OpenJDK build. The cask installs into
+# /Library/Java/JavaVirtualMachines, so /usr/bin/java and java_home find it with no
+# PATH changes. Pinned to the current LTS, so `brew upgrade` stays on 25.x patches.
+# Need several JDKs side by side? Use the sdkman or mise opt-in. Want the newest
+# (possibly non-LTS) OpenJDK instead? Use the java-openjdk opt-in.
+set +e
+brew install --cask temurin@25
+set -e
+echo 'export JAVA_HOME="$(/usr/libexec/java_home -v 25)"' >> ~/.zshenv
 
 # more java tools
 source ${MY_DIR}/scripts/opt-in/java-tools.sh

@@ -51,7 +51,7 @@ Examples:
 # This will only install the default items
 ./setup.sh 
 
-# This will install the latest Java and Docker
+# This will install Java (Temurin LTS) and Docker
 ./setup.sh java docker-cli
 ```
 
@@ -97,7 +97,7 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | `google-chrome` | Google Chrome | Browser | 🔴 Proprietary |
 | `ios` | CocoaPods, Carthage & fastlane | iOS dev | 🟢 FOSS |
 | `iterm2` | macOS terminal emulator | Terminal | 🟡 Mixed |
-| `java` | Latest OpenJDK | Language | 🟢 FOSS |
+| `java` | Eclipse Temurin 25 (LTS) + java-tools | Language | 🟢 FOSS |
 | `java-openjdk` | Latest Homebrew OpenJDK (may be non-LTS) + java-tools | Language | 🟢 FOSS |
 | `java-tools` | Maven, Gradle + IntelliJ IDEA | Build / IDE | 🟡 Mixed |
 | `kubernetes` | kubectl, helm, k9s, kubectx, kustomize, stern | Kubernetes tools | 🟢 FOSS |
