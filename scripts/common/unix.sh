@@ -17,3 +17,8 @@ brew install wget
 
 # For developers of shell scripts
 brew install jq # JSON utility
+
+# Shell integration: autojump's `j` (per `brew info autojump`) and direnv's per-directory env
+autojump_sh="$(brew --prefix)/etc/profile.d/autojump.sh"
+append_once "[ -f $autojump_sh ] && . $autojump_sh" ~/.zshrc
+append_once 'eval "$(direnv hook zsh)"' ~/.zshrc

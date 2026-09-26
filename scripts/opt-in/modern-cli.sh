@@ -18,4 +18,8 @@ brew install starship    # cross-shell prompt
 brew install btop        # resource monitor
 brew install tealdeer    # fast tldr client (community man-page examples)
 
+# Shell integration: fzf's Ctrl-R/Ctrl-T/Alt-C key bindings and zoxide's `z`
+append_once 'source <(fzf --zsh)' ~/.zshrc
+append_once 'eval "$(zoxide init zsh)"' ~/.zshrc
+
 set -e

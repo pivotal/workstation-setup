@@ -32,7 +32,7 @@ Every script is **sourced, not executed**, so they all share one shell and these
 
 - `scripts/common/` — always installed. Order in `setup.sh` matters (homebrew → oh-my-zsh → editors → git → git-aliases → applications → developer-utilities → unix → configuration-osx).
 - `scripts/opt-in/` — one file per component; the filename **is** the CLI argument. Adding a component = adding a `<name>.sh` here (no registration needed).
-- `scripts/helpers/` — sourced function libraries, not install scripts. Currently `telemetry.sh` (opt-in PostHog reporting).
+- `scripts/helpers/` — sourced function libraries, not install scripts: `telemetry.sh` (opt-in PostHog reporting) and `shell-config.sh` (`append_once`). `setup.sh` sources them before anything else, and so does the CI opt-in runner (`.github/scripts/install-opt-ins.sh`), which sources each opt-in on its own.
 - `files/` — dotfiles and macOS `.plist` preferences that scripts copy into `~` or `~/Library/Preferences` (e.g. `configuration-osx.sh` copies the iTerm2/Rectangle plists; `git.sh` can seed `~/.git-authors` from `files/.git-authors`).
 
 ## Conventions to follow when editing
@@ -40,7 +40,8 @@ Every script is **sourced, not executed**, so they all share one shell and these
 - **`set +e` / `set -e` blocks.** Because `setup.sh` runs under `set -e`, wrap any install that may fail on an already-configured machine (casks, `oh-my-zsh`, GUI apps) in `set +e ... set -e` so one failure doesn't abort the whole run. See `applications-common.sh`, `docker-cli.sh`, `oh-my-zsh.sh`. **Every opt-in script wraps its commands in `set +e` … `set -e`** (with a `# Don't stop if … fails` comment); new opt-ins must do the same — an unguarded failed `brew install` aborts the entire run. An opt-in that sources another (e.g. `java.sh` → `java-tools.sh`) closes its own guard before the `source`, since the sourced script guards itself.
 - **Use `brew` for everything installable**, per the project's stated preference for conventional tools over custom config. Prefer `$(brew --prefix)` over hardcoded `/usr/local` or `/opt/homebrew` paths (Apple Silicon vs Intel).
 - **Homebrew commands must be current.** Deprecated/removed `brew` subcommands and cask names have bitten this repo before (see commit d0e1110); check against current Homebrew before adding.
-- **Shell config goes in `~/.zshenv`** via appended `echo` lines (the repo standardizes on zsh + Oh My Zsh). When seeding a user's file, guard against clobbering theirs — use `cp -n` or an existence check (the `files/.git-authors` seed in `git.sh` uses `cp -n`).
+- **Shell config goes in `~/.zshenv`** (environment: `PATH`, `JAVA_HOME`, …) **or `~/.zshrc`** (interactive setup: key bindings, `cd`/prompt hooks such as `fzf`, `zoxide`, `direnv`); the repo standardizes on zsh + Oh My Zsh. Add lines with `append_once LINE FILE` (`scripts/helpers/shell-config.sh`) so re-runs don't duplicate them; older scripts still use plain `echo >>`. When seeding a user's file, guard against clobbering theirs — use `cp -n` or an existence check (the `files/.git-authors` seed in `git.sh` uses `cp -n`).
+- **Act on `brew info` caveats.** When adding a formula or cask, check its caveats. Shell setup is done directly with `append_once`.
 - **Keep it lean.** Per the README, only add generally-useful tools; this repo actively resists idiosyncratic, project-specific additions. Favor fast, common-case installs over completeness.
 
 ## Commit conventions

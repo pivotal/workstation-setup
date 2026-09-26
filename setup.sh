@@ -19,6 +19,8 @@ sudo true;
 clear
 
 MY_DIR="$(dirname "$0")"
+source ${MY_DIR}/scripts/helpers/shell-config.sh
+
 # Privacy-first: our reporting and Homebrew's analytics are both OFF by default, each
 # with its own separate opt-in. The prompts happen here, before the long install.
 SKIP_ANALYTICS=${SKIP_ANALYTICS:-0}

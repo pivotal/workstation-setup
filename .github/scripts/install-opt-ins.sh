@@ -50,7 +50,7 @@ for script in scripts/opt-in/*.sh; do
   fi
 
   echo "::group::$name"
-  if ! bash -c "$(declare -f brew); set -e; MY_DIR=.; source \"\$1\"" _ "$script" 2>&1 | tee "logs/$name.log"; then
+  if ! bash -c "$(declare -f brew); set -e; MY_DIR=.; source scripts/helpers/shell-config.sh; source \"\$1\"" _ "$script" 2>&1 | tee "logs/$name.log"; then
     echo "::error title=$name::exited non-zero"
     failed+=("$name")
   elif ! .github/scripts/check-brew-log.sh "logs/$name.log" "$name"; then
