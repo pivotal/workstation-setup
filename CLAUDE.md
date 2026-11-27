@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Bash scripts that set up a fresh macOS software-development machine, built around Homebrew. There is no build/lint/test tooling — the "program" is `setup.sh` and the scripts it sources. Maintained by the [pivotalumni](https://github.com/pivotalumni) community; the target audience is former Pivotal / VMware Tanzu Labs developers.
 
-This fork favors FOSS-first defaults: VSCodium (not VS Code), Bruno + DevToys (not Postman), Chromium as the default browser and Ghostty as the default terminal. Proprietary or heavier alternatives (Chrome, Firefox, iTerm2, Sourcetree, Docker Desktop) are opt-ins rather than defaults.
+This fork favors FOSS-first defaults: VSCodium (not VS Code), Bruno + DevToys (not Postman), ungoogled-chromium as the default browser and Ghostty as the default terminal. Proprietary or heavier alternatives (Chrome, Firefox, iTerm2, Sourcetree, Docker Desktop) are opt-ins rather than defaults.
 
 ## Running
 

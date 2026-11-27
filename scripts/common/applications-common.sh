@@ -15,10 +15,11 @@ brew install --cask rectangle
 brew install --cask ghostty
 
 # Browsers
-# Chromium is the open-source, telemetry-free base that Chrome is built on. Chrome and
-# Firefox are opt-ins instead of defaults: ./setup.sh google-chrome firefox
-# (See also ungoogled-chromium for an even more de-Googled build.)
-brew install --cask chromium
+# ungoogled-chromium is Chromium (the open-source base Chrome is built on) with the
+# Google services and telemetry removed. Homebrew disabled the plain `chromium` cask on
+# 2026-09-01 (it fails the Gatekeeper check). Chrome and Firefox are opt-ins instead of
+# defaults: ./setup.sh google-chrome firefox
+brew install --cask ungoogled-chromium
 
 # Communication
 brew install --cask slack

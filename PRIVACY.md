@@ -50,7 +50,7 @@ gets its own separate consent, asked right after the one above:
 
 | Default install | Concern | Telemetry-free choice made |
 | --- | --- | --- |
-| **Browser** | Chrome sends Google usage stats and Safe Browsing pings | **Chromium** is the default. Chrome/Firefox are opt-ins (`google-chrome`, `firefox`). For a fully de-Googled build see `ungoogled-chromium`. |
+| **Browser** | Chrome sends Google usage stats and Safe Browsing pings | **ungoogled-chromium** (Chromium with Google services removed) is the default. Chrome/Firefox are opt-ins (`google-chrome`, `firefox`). |
 | **Terminal** | iTerm2 is proprietary with an optional update/usage check | **Ghostty** (FOSS) is the default. iTerm2 is an opt-in (`iterm2`). |
 | **Editor** | VS Code ships Microsoft telemetry | **VSCodium** (telemetry-stripped) is the default. *Caveat:* it defaults to the Open VSX marketplace, and individual extensions can still phone home. VS Code remains a commented option in `editors.sh`. |
 | **API client** | Postman requires an account and syncs to the cloud | **Bruno** (local-first, open source, no account) is the default. |
