@@ -93,7 +93,7 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 | `cloud-foundry` | cf, bosh & bbl CLIs | Platform CLI | 🟢 FOSS |
 | `codex` | OpenAI Codex terminal agent | AI agent | 🟡 Mixed |
 | `colima` | Lightweight container runtime | Container runtime | 🟢 FOSS |
-| `concourse` | Concourse `fly` CLI | CI/CD CLI | 🟢 FOSS |
+| `concourse` | How to get the Concourse `fly` CLI from your server | CI/CD CLI | 🟢 FOSS |
 | `cred-alert` | Git secret-scanning hooks (legacy) | Security | 🟢 FOSS |
 | `deno` | Secure JavaScript/TypeScript runtime | Runtime | 🟢 FOSS |
 | `docker-cli` | Docker CLI + Compose (no engine) | Container CLI | 🟢 FOSS |
