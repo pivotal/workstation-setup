@@ -83,51 +83,56 @@ Everything below is **opt-in** — pass the names you want as arguments (each ma
 
 **Privacy key:** 🟢 FOSS — open source, little/no telemetry · 🟡 Mixed — open source with telemetry, source-available, or freemium · 🔴 Proprietary — closed source, usually account/telemetry.
 
-| Opt-in | Description | Type | Privacy |
-| --- | --- | --- | --- |
-| `1password` | 1Password app + CLI | Password manager | 🔴 Proprietary |
-| `bitwarden` | Bitwarden app + CLI (self-hostable) | Password manager | 🟢 FOSS |
-| `bun` | JS runtime, bundler & package manager | Runtime | 🟢 FOSS |
-| `c` | C/C++ build tools (cmake, ninja…) + CLion IDE | Language / IDE | 🟡 Mixed |
-| `claude` | Claude desktop app + Claude Code | AI agent | 🔴 Proprietary |
-| `cloud-foundry` | cf, bosh & bbl CLIs | Platform CLI | 🟢 FOSS |
-| `codex` | OpenAI Codex terminal agent | AI agent | 🟡 Mixed |
-| `colima` | Lightweight container runtime | Container runtime | 🟢 FOSS |
-| `concourse` | How to get the Concourse `fly` CLI from your server | CI/CD CLI | 🟢 FOSS |
-| `cred-alert` | Git secret-scanning hooks (legacy) | Security | 🟢 FOSS |
-| `deno` | Secure JavaScript/TypeScript runtime | Runtime | 🟢 FOSS |
-| `docker-cli` | Docker CLI + Compose (no engine) | Container CLI | 🟢 FOSS |
-| `docker-desktop` | Docker Desktop app + engine | Container app | 🔴 Proprietary |
-| `firefox` | Mozilla Firefox | Browser | 🟡 Mixed |
-| `golang` | Go toolchain + GoLand IDE | Language / IDE | 🟡 Mixed |
-| `google-chrome` | Google Chrome | Browser | 🔴 Proprietary |
-| `ios` | CocoaPods, Carthage & fastlane | iOS dev | 🟢 FOSS |
-| `iterm2` | macOS terminal emulator | Terminal | 🟡 Mixed |
-| `java` | Eclipse Temurin 25 (LTS) + java-tools | Language | 🟢 FOSS |
-| `java-openjdk` | Latest Homebrew OpenJDK (may be non-LTS) + java-tools | Language | 🟢 FOSS |
-| `java-tools` | Maven, Gradle + IntelliJ IDEA | Build / IDE | 🟡 Mixed |
-| `kubernetes` | kubectl, helm, k9s, kubectx, kustomize, stern | Kubernetes tools | 🟢 FOSS |
-| `mise` | Polyglot runtime / version manager | Version manager | 🟢 FOSS |
-| `modern-cli` | gh, ripgrep, fd, bat, eza, fzf, zoxide, delta, lazygit, starship… | CLI tools | 🟢 FOSS |
-| `nix` | Nix package manager (Determinate installer) | Package manager | 🟢 FOSS |
-| `node` | Node.js + Corepack + WebStorm IDE | Runtime / IDE | 🟡 Mixed |
-| `opentofu` | OpenTofu (open-source Terraform fork) | IaC | 🟢 FOSS |
-| `orbstack` | Fast Docker & Linux VM app | Container app | 🔴 Proprietary |
-| `pnpm` | Fast Node package manager | Package manager | 🟢 FOSS |
-| `podman` | Daemonless container engine | Container engine | 🟢 FOSS |
-| `python` | PyCharm IDE | IDE | 🔴 Proprietary |
-| `rancher` | Rancher Desktop (containers + Kubernetes) | Container app | 🟢 FOSS |
-| `raycast` | Launcher & productivity app | Launcher | 🔴 Proprietary |
-| `ruby` | rbenv + latest Ruby + RubyMine IDE | Language / IDE | 🟡 Mixed |
-| `rust` | Rust toolchain via rustup | Language | 🟢 FOSS |
-| `sdkman` | JVM SDK manager | Version manager | 🟢 FOSS |
-| `sourcetree` | Sourcetree Git GUI (Atlassian) | Git GUI | 🔴 Proprietary |
-| `spring-boot` | Spring Boot CLI | Framework CLI | 🟢 FOSS |
-| `terraform` | Terraform (HashiCorp tap) | IaC | 🟡 Mixed |
-| `warp` | AI / collaborative terminal | Terminal | 🔴 Proprietary |
-| `zed` | High-performance code editor | Editor | 🟡 Mixed |
+| Opt-in | Description | Type | Privacy | Sends data? |
+| --- | --- | --- | --- | --- |
+| `1password` | 1Password app + CLI | Password manager | 🔴 Proprietary | Account sync (end-to-end encrypted); usage data only if you opt in |
+| `bitwarden` | Bitwarden app + CLI (self-hostable) | Password manager | 🟢 FOSS | Account sync (end-to-end encrypted; can be self-hosted) |
+| `bun` | JS runtime, bundler & package manager | Runtime | 🟢 FOSS | Analytics turned off by this setup (`telemetry = false` in `~/.bunfig.toml`) |
+| `c` | C/C++ build tools (cmake, ninja…) + CLion IDE | Language / IDE | 🟡 Mixed | CLion: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
+| `claude` | Claude desktop app + Claude Code | AI agent | 🔴 Proprietary | ⚠️ Prompts and code go to Anthropic (cloud AI); Claude Code's usage metrics and error reports turned off by this setup |
+| `cloud-foundry` | cf, bosh & bbl CLIs | Platform CLI | 🟢 FOSS | No |
+| `codex` | OpenAI Codex terminal agent | AI agent | 🟡 Mixed | ⚠️ Prompts and code go to OpenAI (cloud AI) |
+| `colima` | Lightweight container runtime | Container runtime | 🟢 FOSS | No |
+| `concourse` | How to get the Concourse `fly` CLI from your server | CI/CD CLI | 🟢 FOSS | No |
+| `cred-alert` | ⚠️ **Deprecated:** git secret-scanning hooks. Unmaintained since 2021 and Intel-only (needs Rosetta 2 on Apple Silicon); may be removed in a future release; use `gitleaks` instead | Security | 🟢 FOSS | No |
+| `deno` | Secure JavaScript/TypeScript runtime | Runtime | 🟢 FOSS | Update checks (`DENO_NO_UPDATE_CHECK=1`) |
+| `docker-cli` | Docker CLI + Compose (no engine) | Container CLI | 🟢 FOSS | No |
+| `docker-desktop` | Docker Desktop app + engine | Container app | 🔴 Proprietary | ⚠️ Usage statistics and crash reports, on by default; setup reminds you where to turn them off; Docker account |
+| `firefox` | Mozilla Firefox | Browser | 🟡 Mixed | Telemetry and Studies turned off by this setup (Mozilla enterprise policy) |
+| `git-duet` | Pair-programming commit attribution (older; can't be installed alongside `git-mob`) | Git tool | 🟢 FOSS | No |
+| `git-mob` | Pair/mob-programming co-author trailers (recommended) | Git tool | 🟢 FOSS | No |
+| `gitleaks` | Blocks commits that contain secrets (optional global pre-commit hook) | Security | 🟢 FOSS | No |
+| `golang` | Go toolchain + GoLand IDE | Language / IDE | 🟡 Mixed | Go telemetry stays on your Mac unless you opt in; GoLand: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
+| `google-chrome` | Google Chrome | Browser | 🔴 Proprietary | ⚠️ Usage stats, Safe Browsing and sync with Google; setup reminds you where to turn usage stats off |
+| `ios` | CocoaPods, Carthage & fastlane | iOS dev | 🟢 FOSS | CocoaPods stats and fastlane usage metrics turned off by this setup |
+| `iterm2` | macOS terminal emulator | Terminal | 🟡 Mixed | Update checks |
+| `java` | Eclipse Temurin 25 (LTS) + java-tools | Language | 🟢 FOSS | No (IntelliJ: see `java-tools`) |
+| `java-openjdk` | Latest Homebrew OpenJDK (may be non-LTS) + java-tools | Language | 🟢 FOSS | No (IntelliJ: see `java-tools`) |
+| `java-tools` | Maven, Gradle + IntelliJ IDEA | Build / IDE | 🟡 Mixed | IntelliJ IDEA: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
+| `kubernetes` | kubectl, helm, k9s, kubectx, kustomize, stern | Kubernetes tools | 🟢 FOSS | No |
+| `mise` | Polyglot runtime / version manager | Version manager | 🟢 FOSS | Download statistics turned off by this setup |
+| `modern-cli` | gh (telemetry turned off), ripgrep, fd, bat, eza, fzf, zoxide, delta, shellcheck, trufflehog, lazygit, starship… | CLI tools | 🟢 FOSS | gh telemetry (turned off by this setup); trufflehog tries found credentials against their providers; tealdeer downloads its pages from GitHub |
+| `nix` | Nix package manager (Determinate installer) | Package manager | 🟢 FOSS | Determinate telemetry and crash reports turned off by this setup (for the installer and the shell) |
+| `node` | Node.js + WebStorm IDE | Runtime / IDE | 🟡 Mixed | npm update checks; WebStorm: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
+| `opentofu` | OpenTofu (open-source Terraform fork) | IaC | 🟢 FOSS | No |
+| `orbstack` | Fast Docker & Linux VM app | Container app | 🔴 Proprietary | ⚠️ Usage data (per its privacy policy, with no switch) and license checks |
+| `pnpm` | Fast Node package manager | Package manager | 🟢 FOSS | Update checks |
+| `podman` | Daemonless container engine | Container engine | 🟢 FOSS | No |
+| `python` | PyCharm IDE | IDE | 🔴 Proprietary | PyCharm: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
+| `rancher` | Rancher Desktop (containers + Kubernetes) | Container app | 🟢 FOSS | Usage statistics turned off by this setup (before first launch; otherwise it tells you how) |
+| `raycast` | Launcher & productivity app | Launcher | 🔴 Proprietary | Optional account, cloud sync and AI (see its privacy policy) |
+| `ruby` | rbenv + latest Ruby + RubyMine IDE | Language / IDE | 🟡 Mixed | RubyMine: JetBrains usage stats (on by default with a free license; setup reminds you where to turn them off) and update checks |
+| `rust` | Rust toolchain via rustup | Language | 🟢 FOSS | No |
+| `sdkman` | JVM SDK manager | Version manager | 🟢 FOSS | Version lists and update checks from sdkman.io |
+| `sourcetree` | Sourcetree Git GUI (Atlassian) | Git GUI | 🔴 Proprietary | ⚠️ Atlassian account and usage analytics; setup reminds you where to turn analytics off |
+| `spring-boot` | Spring Boot CLI (installs Temurin 25 first if there's no JDK) | Framework CLI | 🟢 FOSS | No |
+| `terraform` | Terraform (HashiCorp tap) | IaC | 🟡 Mixed | Version and security checks to HashiCorp (`CHECKPOINT_DISABLE=1`) |
+| `warp` | AI / collaborative terminal | Terminal | 🔴 Proprietary | ⚠️ Analytics and crash reports, on by default; setup reminds you where to turn them off; AI features send commands to the cloud |
+| `zed` | High-performance code editor | Editor | 🟡 Mixed | Crash reports and usage metrics turned off by this setup (in a new settings file; otherwise it tells you how) |
 
-See [PRIVACY.md](PRIVACY.md) for the privacy posture of the tools installed **by default**.
+**Privacy** is the license. **Sends data?** is what the tool sends on its own: ⚠️ marks usage data or telemetry that stays on unless you turn it off yourself; where an app has no setting this setup can change, setup prints where to find it and lists those again at the end. "Turned off by this setup" means it ships off, and a smoke check makes sure it stays that way. **No** means it only downloads what it needs and talks to the servers you point it at. This comes from each tool's own docs as of November 2026; tools change, so check before you rely on it.
+
+See [PRIVACY.md](PRIVACY.md) for the privacy posture of the tools installed **by default**, and more on the open-source opt-ins that send data.
 
 ### Optional steps after setup
 
@@ -157,6 +162,8 @@ If you'd like to customize this project for a project's use:
 - Fork the project
 - Edit the shells scripts to your liking
 - Profit
+
+To try your changes without touching your own Mac, run `setup.sh` in a throwaway macOS VM. [TESTING.md](TESTING.md) walks through it.
 
 ## Frequently Asked Questions and Troubleshooting
 _Q: Can I rerun `setup.sh`?_
