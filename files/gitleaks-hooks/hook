@@ -1,0 +1,25 @@
+#!/bin/sh
+#
+# Global git hooks from workstation-setup's gitleaks opt-in. Git's global core.hooksPath
+# points at this directory, where every hook name is a link to this one script.
+#
+# pre-commit scans the staged changes for secrets with gitleaks. Every hook then runs the
+# repository's own hook of the same name, which a global core.hooksPath would otherwise
+# skip, so tools that install into .git/hooks (such as pre-commit) keep working. Repos
+# that set their own core.hooksPath (such as husky) use theirs instead of these.
+
+hook=$(basename "$0")
+
+if [ "$hook" = pre-commit ] && command -v gitleaks >/dev/null 2>&1; then
+  if ! gitleaks git --pre-commit --staged --redact --verbose --no-banner; then
+    echo "gitleaks found what looks like a secret in this commit (details above)." >&2
+    echo "A false positive? Add a 'gitleaks:allow' comment to that line, or commit with --no-verify." >&2
+    exit 1
+  fi
+fi
+
+repo_hook="$(git rev-parse --git-common-dir 2>/dev/null)/hooks/$hook"
+if [ -x "$repo_hook" ]; then
+  exec "$repo_hook" "$@"
+fi
+exit 0
