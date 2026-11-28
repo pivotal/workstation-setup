@@ -80,6 +80,17 @@ jobs:
       - name: ShellCheck (errors only)
         run: find . -name '*.sh' -print0 | xargs -0 shellcheck --shell=bash --severity=error
 
+  # Fast, no installs: fails on packages Homebrew disabled or removed, and warns on ones
+  # that are deprecated, archived or haven't had a commit in 180 days.
+  staleness:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check packages for disabled, deprecated or stale upstreams
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/check-staleness.sh
+
   setup:
     runs-on: macos-latest
     timeout-minutes: 60
