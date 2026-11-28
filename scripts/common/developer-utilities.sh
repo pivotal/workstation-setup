@@ -4,5 +4,8 @@ echo
 set +e
   brew install --cask dash # api browser
   brew install --cask postman # api interaction tool
-  brew install --cask quicklook-json # OSX tool for viewing JSON
+  # Quick Look previews for JSON and other code files.
+  # quicklook-json is disabled in Homebrew and its old plugin type
+  # doesn't work on recent macOS anymore, so we use this instead.
+  brew install --cask syntax-highlight
 set -e

@@ -8,5 +8,7 @@ brew install carthage
 # deployment manager
 brew install fastlane
 
-# ide
-brew install --cask appcode --force
+# AppCode was discontinued by JetBrains and removed from Homebrew, so use
+# Xcode. Homebrew can't install Xcode itself, but xcodes can:
+#   xcodes install --latest   (needs an Apple ID)
+brew install xcodes

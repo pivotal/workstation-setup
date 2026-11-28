@@ -10,7 +10,7 @@ else
       echo "Homebrew install verified"
   else
       echo "Adding Homebrew to your PATH"
-      echo 'eval "$(/opt/homebrew/bin/brew shellenv)"' >> ~/.zprofile
+      append_once 'eval "$(/opt/homebrew/bin/brew shellenv)"' ~/.zprofile
       eval "$(/opt/homebrew/bin/brew shellenv)"
   fi
 fi
