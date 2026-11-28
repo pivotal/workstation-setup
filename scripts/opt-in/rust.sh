@@ -5,10 +5,14 @@ set +e
 # is keg-only and no longer ships `rustup-init`, so put it on PATH and install a
 # toolchain directly.
 brew install rustup
-echo "export PATH=\"$(brew --prefix rustup)/bin:\$PATH\"" >> ~/.zshenv
-echo 'export PATH="$HOME/.cargo/bin:$PATH"' >> ~/.zshenv
+append_once "export PATH=\"$(brew --prefix rustup)/bin:\$PATH\"" ~/.zshenv
+append_once 'export PATH="$HOME/.cargo/bin:$PATH"' ~/.zshenv
 
 export PATH="$(brew --prefix rustup)/bin:$PATH"
 rustup default stable
 
 set -e
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke rustup 'rustup --version'
+smoke cargo 'cargo --version'

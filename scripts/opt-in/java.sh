@@ -9,7 +9,10 @@ echo "Installing Eclipse Temurin 25 (LTS)"
 set +e
 brew install --cask temurin@25
 set -e
-echo 'export JAVA_HOME="$(/usr/libexec/java_home -v 25)"' >> ~/.zshenv
+append_once 'export JAVA_HOME="$(/usr/libexec/java_home -v 25)"' ~/.zshenv
 
 # more java tools
 source ${MY_DIR}/scripts/opt-in/java-tools.sh
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke temurin@25 '/usr/libexec/java_home -v 25 && java -version'

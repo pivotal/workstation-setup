@@ -22,10 +22,7 @@ defaults -currentHost write com.apple.ImageCapture disableHotPlug -bool true
 #to revert use defaults -currentHost delete com.apple.ImageCapture disableHotPlug
 
 # modify appearance of dock: remove standard icons, add the default browser and terminal
-if ! dockutil ; then
-  # dockutil is not installed
-  brew install dockutil
-fi
+command -v dockutil >/dev/null || brew install dockutil
 dockutil --list | awk -F\t '{print "dockutil --remove \""$1"\" --no-restart"}' | sh
 dockutil --add /Applications/Chromium.app --no-restart
 dockutil --add /Applications/Ghostty.app
@@ -34,8 +31,12 @@ dockutil --add /Applications/Ghostty.app
 killall -u $USER cfprefsd
 
 echo "Configuring Rectangle"
-cp files/com.knollsoft.Rectangle.plist ~/Library/Preferences/com.knollsoft.Rectangle.plist
-open /Applications/Rectangle.app
+cp "${MY_DIR}/files/com.knollsoft.Rectangle.plist" ~/Library/Preferences/com.knollsoft.Rectangle.plist
+# Opening an app can time out (macOS error -1712) or need a click; that's no reason to stop.
+open /Applications/Rectangle.app || echo "Couldn't open Rectangle; open it from Applications to finish its setup."
 
 echo "Configuring FlyCut"
-open /Applications/Flycut.app
+open /Applications/Flycut.app || echo "Couldn't open Flycut; open it from Applications to finish its setup."
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke dockutil 'dockutil --version'
