@@ -4,11 +4,11 @@ echo
 echo "Installing utilities for unix development"
 
 # Handy CLI tools
-brew install autojump # navigation helper
-brew install grc # colorize things
+brew install autojump  # navigation helper
+brew install grc       # colorize things
 brew install coreutils # GNU core utilities
-brew install watch # watch things
-brew install direnv # unclutter your .profile
+brew install watch     # watch things
+brew install direnv    # unclutter your .profile
 
 # For users of unixes
 brew install pstree
