@@ -2,7 +2,10 @@
 set +e
 
 # pnpm (fast, disk-efficient Node package manager).
-# Alternatively, `corepack enable` (run by the node opt-in) also provides pnpm.
+# (Node 25 stopped bundling Corepack, so this is the way to get pnpm.)
 brew install pnpm
 
 set -e
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke pnpm 'pnpm --version'
