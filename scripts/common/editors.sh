@@ -22,3 +22,8 @@ echo "Uncomment what you want."
 # brew install --cask jetbrains-toolbox --force # guard against pre-installed jetbrains-toolbox
 
 set -e
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke_app vscodium VSCodium
+smoke vscodium-cli 'codium --version'
+smoke vim 'vim --version'

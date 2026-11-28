@@ -22,3 +22,14 @@ brew install jq # JSON utility
 autojump_sh="$(brew --prefix)/etc/profile.d/autojump.sh"
 append_once "[ -f $autojump_sh ] && . $autojump_sh" ~/.zshrc
 append_once 'eval "$(direnv hook zsh)"' ~/.zshrc
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke autojump 'autojump --version'
+smoke grc 'grc --version'
+smoke coreutils 'gls --version'
+smoke watch 'watch -v'
+smoke direnv 'direnv version'
+smoke pstree 'pstree $$'
+smoke the_silver_searcher 'ag --version'
+smoke wget 'wget --version'
+smoke jq 'jq --version'

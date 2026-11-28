@@ -5,3 +5,6 @@ set +e
 brew install opentofu
 
 set -e
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke opentofu 'tofu --version'

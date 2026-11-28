@@ -9,9 +9,21 @@ echo "sudo scutil --set ComputerName newname"
 echo "sudo scutil --set LocalHostName newname"
 echo "sudo scutil --set HostName newname"
 
-echo
-echo "For pair programming, git-duet is installed. https://github.com/git-duet/git-duet"
-echo "To configure your pairs, edit ~/.git-authors"
+if command -v git-mob >/dev/null; then
+  echo
+  echo "For pair and mob programming, git-mob is installed. https://github.com/rkotze/git-mob"
+  echo "Add your co-authors to ~/.git-coauthors, then start a session with: git mob <initials>"
+fi
+
+if command -v git-duet >/dev/null; then
+  echo
+  echo "For pair programming, git-duet is installed. https://github.com/git-duet/git-duet"
+  echo "To configure your pairs, edit ~/.git-authors"
+fi
+
+privacy_notes_run
+
+smoke_run
 
 post_install_run
 

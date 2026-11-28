@@ -16,3 +16,7 @@ ln -sf "$(brew --prefix)/lib/docker/cli-plugins/docker-compose" ~/.docker/cli-pl
 # The docker and docker-compose formulae install their own zsh completions.
 
 set -e
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke docker 'docker --version'
+smoke docker-compose 'docker compose version'

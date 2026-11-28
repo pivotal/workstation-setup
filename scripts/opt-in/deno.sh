@@ -5,3 +5,6 @@ set +e
 brew install deno
 
 set -e
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke deno 'deno --version'

@@ -26,3 +26,11 @@ brew install --cask slack
 brew install --cask zoom
 
 set -e
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke_app flycut Flycut
+smoke_app rectangle Rectangle
+smoke_app ghostty Ghostty
+smoke_app ungoogled-chromium Chromium
+smoke_app slack Slack
+smoke_app zoom zoom.us

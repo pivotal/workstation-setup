@@ -18,11 +18,13 @@ set -e
 echo "Caching password..."
 sudo -K
 sudo true;
-clear
+# clear fails on a dumb or missing TERM (IDE shells, ssh without a tty); that's no reason to stop
+clear 2>/dev/null || true
 
 MY_DIR="$(dirname "$0")"
 source ${MY_DIR}/scripts/helpers/shell-config.sh
 source ${MY_DIR}/scripts/helpers/post-install.sh
+source ${MY_DIR}/scripts/helpers/smoke.sh
 post_install_init
 
 # Privacy-first: our reporting and Homebrew's analytics are both OFF by default, each

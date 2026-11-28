@@ -6,7 +6,12 @@ set +e
 brew install colima
 brew install docker
 
-post_install "Start Colima now and at every login (runs a Linux VM in the background)?" \
-  "brew services start colima"
+POST_INSTALL_NEEDS_VM=1 post_install "Start Colima now and at every login (runs a Linux VM in the background)?" \
+  "brew services start colima" \
+  "colima status"
 
 set -e
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke colima 'colima version'
+smoke docker 'docker --version'

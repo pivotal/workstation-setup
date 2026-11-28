@@ -10,3 +10,6 @@ brew install hashicorp/tap/terraform
 
 terraform -install-autocomplete
 set -e
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke terraform 'terraform version'

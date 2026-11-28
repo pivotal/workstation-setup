@@ -13,3 +13,6 @@ command -v dockutil >/dev/null || brew install dockutil
 dockutil --find "iTerm" >/dev/null || dockutil --add /Applications/iTerm.app
 
 set -e
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke_app iterm2 iTerm

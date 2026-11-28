@@ -10,3 +10,6 @@ curl -s "https://get.sdkman.io" | bash
 echo "Open a new terminal, or run: source \"\$HOME/.sdkman/bin/sdkman-init.sh\", to start using 'sdk'"
 
 set -e
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke sdkman 'source ~/.sdkman/bin/sdkman-init.sh && sdk version'

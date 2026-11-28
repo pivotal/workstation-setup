@@ -5,3 +5,6 @@ set +e
 brew install --cask codex
 
 set -e
+
+# Checked at the end of the run (scripts/helpers/smoke.sh)
+smoke codex 'codex --version'
