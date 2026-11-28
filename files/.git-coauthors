@@ -1,0 +1,12 @@
+{
+  "coauthors": {
+    "aa": {
+      "name": "Aaron A Aaronson",
+      "email": "aaronson@example.com"
+    },
+    "bb": {
+      "name": "Barbara B Barbsky",
+      "email": "barbsky@example.com"
+    }
+  }
+}
