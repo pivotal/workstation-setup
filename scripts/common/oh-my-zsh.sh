@@ -8,12 +8,6 @@ ZSH= sh -c "$(curl -fsSL https://raw.githubusercontent.com/robbyrussell/oh-my-zs
 
 echo "Ignoring insecure completion-dependent directories."
 echo "Needed when multiple admin users are using oh-my-zsh."
-echo "
-
-# Ignoring insecure completion-dependent directories.
-# Needed when multiple admin users are using oh-my-zsh.
-ZSH_DISABLE_COMPFIX=true
-
-" >> ~/.zshenv
+append_once "ZSH_DISABLE_COMPFIX=true" ~/.zshenv
 
 set -e

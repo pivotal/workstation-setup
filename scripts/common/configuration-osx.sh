@@ -22,9 +22,8 @@ defaults -currentHost write com.apple.ImageCapture disableHotPlug -bool true
 #to revert use defaults -currentHost delete com.apple.ImageCapture disableHotPlug
 
 # modify appearance of dock: remove standard icons, add chrome and iTerm
-if ! dockutil ; then
-  # dockutil is not installed
-  brew install --cask hpedrorodrigues/tools/dockutil
+if ! command -v dockutil >/dev/null 2>&1; then
+  brew install dockutil
 fi
 dockutil --list | awk -F\t '{print "dockutil --remove \""$1"\" --no-restart"}' | sh
 dockutil --add /Applications/Google\ Chrome.app --no-restart

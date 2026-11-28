@@ -26,6 +26,8 @@ else
     export HOMEBREW_NO_ANALYTICS=1
 fi
 
+source ${MY_DIR}/scripts/helpers/append-once.sh
+
 # Note: Homebrew needs to be set up first
 source ${MY_DIR}/scripts/common/homebrew.sh
 
